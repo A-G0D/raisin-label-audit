@@ -43,8 +43,8 @@ def load(path=None):
         counts = Counter(int(r["target"]) for r in rows if r["split"] == part)
         data["class_counts"][part] = [counts[0], counts[1]]
     require(min(data["class_counts"]["train"]) >= 15, "Need 15 training rows per class.")
+    train = [r for r in rows if r["split"] == "train"]
     for field in features:
-        train = [r for r in rows if r["split"] == "train"]
         require(any(r[field] != r["target"] for r in train), f"{field} copies target.")
         require(len({r[field] for r in train}) > 1, f"{field} is constant in training.")
     return data

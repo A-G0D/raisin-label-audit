@@ -17,7 +17,8 @@ from ZIP comments. Only the files described below were used.
 `raisin/vendor/holdout.py` excerpts `holdout/engine.py`
 (SHA-256 `cef7efffe395ba8b4c7a250a29165a09002df81d6aeaa7079e517e603b29321e`).
 Retained lines 2–215, 325–396 and 416–end with unused imports removed and a
-new module docstring. This supplies parsing, splitting, audit warnings, metrics,
+new module docstring. The slice rule now checks training cardinality and
+labels use at least eight significant digits of precision. This supplies parsing, splitting, audit warnings, metrics,
 paired bootstrap, diagnostics and slice evaluation. No application code from
 Soundings, Grainlab or Foldbench was used. The remaining implementation and tests
 are original to this project. No license for new code has been assigned here.

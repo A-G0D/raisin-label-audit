@@ -309,7 +309,7 @@ def analysis(data, left, right, t, group):
         group in ["segment", "target", *data["features"]], "Unknown grouping field."
     )
     fields = np.array([r[group] for r in rows])
-    if group != "segment" and len(set(fields)) > 8:
+    if group != "segment" and len({r[group] for r in data["rows"] if r["split"] == "train"}) > 8:
         edges = np.unique(
             np.quantile(
                 [r[group] for r in data["rows"] if r["split"] == "train"],
@@ -318,7 +318,7 @@ def analysis(data, left, right, t, group):
         )
 
         # Keep nearby cut points distinguishable, including small-valued features.
-        for precision in range(4, 18):
+        for precision in range(8, 18):
             bounds = [format(x, f".{precision}g") for x in edges]
             if len(set(bounds)) == len(edges):
                 break
